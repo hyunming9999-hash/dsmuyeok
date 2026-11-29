@@ -125,20 +125,21 @@ h1,h2,h3,h4{margin:0}
 .mhead:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .mode{display:none;margin-top:12px}
 .mode.on{display:block}
-.bulkbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 14px;border:1.5px dashed #9CC3E6;border-radius:14px;background:var(--paper-2);cursor:pointer;text-align:center}
-.bulkbox.has{border-style:solid}
-.bulkbox svg{width:34px;height:34px;color:var(--sky);flex:0 0 auto}
-.bulkbox>span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-.bulkbox b{font-size:16.5px;color:var(--ink)}
-.bulkbox small{font-size:13px;font-weight:700;color:var(--ink-2)}
-.bulkbox .pick{margin-top:4px;padding:9px 16px;border-radius:999px;border:1px solid #BFD4E8;background:#fff;font-size:13px;font-weight:900;color:var(--navy);white-space:nowrap;flex:0 0 auto}
+.bulkbox{position:relative;display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border:1.5px solid #9CC3E6;border-radius:14px;background:var(--paper-2);cursor:pointer;text-align:left}
+.bulkbox svg{width:26px;height:26px;color:var(--sky);flex:0 0 auto}
+.bulkbox>span{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;flex:1}
+.bulkbox b{font-size:15.5px;color:var(--ink)}
+.bulkbox small{font-size:12px;font-weight:700;color:var(--ink-2)}
+.bulkbox .pick{padding:9px 14px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);font-size:13px;font-weight:900;color:#fff;white-space:nowrap;flex:0 0 auto}
 .bulkbox input{position:absolute;width:1px;height:1px;opacity:0}
-.bulkthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.bulkthumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--edge)}
+.bulkthumbs{display:flex;overflow-x:auto;gap:6px;margin-top:10px;padding-bottom:2px}
+.bulkthumbs[hidden],.bulkbar[hidden]{display:none}
+.bulkthumbs div{position:relative;flex:0 0 64px;width:64px;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--edge)}
 .bulkthumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .bulkthumbs i{position:absolute;left:4px;top:4px;font-style:normal;font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(11,35,71,.85);color:#fff}
 .bulkthumbs button{position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(11,35,71,.85);color:#fff;font-size:15px;line-height:1;cursor:pointer}
-.bulkbar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.bulkbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px;font-size:12px;color:var(--ink-2)}
+#bulkAdd,#bulkCount{display:none}
 .bulkbar button{background:#fff;border:1px solid #BFD4E8;color:var(--navy);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
 .note{margin:12px 0 0;font-size:13.5px;line-height:1.7;font-weight:700;color:var(--ink-2)}
 .note b{color:var(--ink);font-weight:900}
@@ -376,7 +377,7 @@ details.caution .body b{color:var(--warn)}
         <button type="button" class="mhead" data-mode="none" role="tab" aria-selected="false">사진 없이 견적만</button>
       </div>
       <div class="mode on" data-mode="bulk">
-        <label class="bulkbox" id="bulkBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/><path d="M19 3v4M17 5h4"/></svg><span><b id="bulkTitle">사진 선택하기</b><small id="bulkSub">여러 장 한 번에 선택 가능 · 최대 20장</small></span><span class="pick">갤러리 열기</span><input type="file" accept="image/*" multiple id="bulkInput"></label>
+        <label class="bulkbox" id="bulkBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/><path d="M19 3v4M17 5h4"/></svg><span><b id="bulkTitle">사진 올리기</b><small id="bulkSub">여러 장 한 번에 · 최대 20장</small></span><span class="pick">＋ 추가</span><input type="file" accept="image/*" multiple id="bulkInput"></label>
         <div class="bulkthumbs" id="bulkThumbs" hidden></div>
         <div class="bulkbar" id="bulkBar" hidden><span id="bulkCount">0장 선택됨</span><button type="button" id="bulkAdd">더 추가</button><button type="button" id="bulkClear">전부 지우기</button></div>
         <p class="note"><b>정면 · 후면 · 측면(좌/우) · 지붕 · 실내(앞/뒤) · 파손 부위</b> 사진이 있으면 견적이 정확해집니다. 없는 사진은 있는 그대로만 올려주셔도 됩니다.</p>
@@ -724,10 +725,11 @@ function setMode(m){pmode=m;document.querySelectorAll('#modes .mhead').forEach(f
 document.querySelectorAll('#modes .mhead').forEach(function(h){h.addEventListener('click',function(){setMode(h.dataset.mode);});});
 function renderBulk(){
   var n=bulkFiles.length;bulkThumbs.innerHTML='';bulkThumbs.hidden=!n;bulkBar.hidden=!n;bulkBox.classList.toggle('has',n>0);
-  bulkTitle.textContent=n?'사진 더 고르기':'사진 선택하기';bulkSub.textContent=n?(n+'장 선택됨 · 최대 '+BULK_MAX+'장'):'여러 장 한 번에 선택 가능 · 최대 '+BULK_MAX+'장';
+  bulkTitle.textContent='사진 올리기';bulkSub.textContent=n?(n+'장 선택됨 · 최대 '+BULK_MAX+'장'):'여러 장 한 번에 · 최대 '+BULK_MAX+'장';
   bulkCount.textContent=n+'장 선택됨';
   bulkFiles.forEach(function(f,i){var d=document.createElement('div');var im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='';d.appendChild(im);var t=document.createElement('i');t.textContent=i+1;d.appendChild(t);var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','삭제');x.addEventListener('click',function(){bulkFiles.splice(i,1);renderBulk();});d.appendChild(x);bulkThumbs.appendChild(d);});
 }
+renderBulk();
 bulkInput.addEventListener('change',function(){
   var add=Array.prototype.slice.call(bulkInput.files);bulkInput.value='';
   var room=BULK_MAX-bulkFiles.length;if(add.length>room){showMsg('err','사진은 한 번에 최대 '+BULK_MAX+'장까지 올릴 수 있습니다. 앞의 '+room+'장만 추가했습니다.');add=add.slice(0,room);}
