@@ -66,6 +66,8 @@ h1,h2,h3,h4{margin:0}
 .logo-wrap .pill-glow{position:absolute;left:2.45%;width:95%;top:70.9%;height:22.9%;border-radius:999px;pointer-events:none;box-shadow:0 0 8px rgba(11,35,71,.5),0 0 20px rgba(20,60,130,.5),0 0 42px rgba(30,136,214,.4);animation:pillGlow 3.2s 1.4s ease-in-out infinite both;opacity:0}
 @keyframes pillGlow{0%{opacity:.65}50%{opacity:1}100%{opacity:.65}}
 .logo-wrap img{display:block;width:100%;height:auto;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:logoReveal 1.15s .25s cubic-bezier(.3,.7,.2,1) both}
+.logo-wrap picture{display:block}
+@media (prefers-color-scheme: dark){.hero{background:var(--sea-900)}body::before{background:var(--sea-900)}.logo-wrap img{border-radius:0}}
 @keyframes logoReveal{0%{-webkit-mask-position:100% 0;mask-position:100% 0;transform:scaleX(1.08) scale(1.04);filter:blur(1.5px)}70%{-webkit-mask-position:0 0;mask-position:0 0;filter:blur(0)}100%{-webkit-mask-position:0 0;mask-position:0 0;transform:none;filter:blur(0)}}
 
 /* ---------- 2. 상단 메뉴 ---------- */
@@ -327,7 +329,7 @@ details.caution .body b{color:var(--warn)}
 <!-- ================= 1. 히어로 ================= -->
 <header class="hero wrap" id="top">
   <div class="hero-in">
-    <h1 class="logo-wrap"><img src="media/logo.png" alt="중고차 청정해역 Ocean car Auto 오션카오토 — 중고차 수출 / 국내 중고차 전문" fetchpriority="high"><span class="pill-glow" aria-hidden="true"></span></h1>
+    <h1 class="logo-wrap"><picture><source srcset="media/logo_F.png" media="(prefers-color-scheme: dark)"><img src="media/logo.png" alt="중고차 청정해역 Ocean car Auto 오션카오토 — 중고차 수출 / 국내 중고차 전문" fetchpriority="high"></picture><span class="pill-glow" aria-hidden="true"></span></h1>
   </div>
 </header>
 
