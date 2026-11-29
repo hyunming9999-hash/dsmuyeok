@@ -66,9 +66,12 @@ h1,h2,h3,h4{margin:0}
 .logo-wrap{display:block;margin:0 auto;width:min(68vw,340px);max-width:100%;position:relative}
 .logo-wrap .pill-glow{position:absolute;left:2.45%;width:95%;top:70.9%;height:22.9%;border-radius:999px;pointer-events:none;box-shadow:0 0 8px rgba(11,35,71,.5),0 0 20px rgba(20,60,130,.5),0 0 42px rgba(30,136,214,.4);animation:pillGlow 3.2s 1.4s ease-in-out infinite both;opacity:0}
 @keyframes pillGlow{0%{opacity:.65}50%{opacity:1}100%{opacity:.65}}
-.logo-wrap img{display:block;width:100%;height:auto;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:logoReveal 1.15s .25s cubic-bezier(.3,.7,.2,1) both}
+.logo-wrap img,.logo-wrap .logo-cv{display:block;width:100%;height:auto;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 40%,transparent 47%,transparent 100%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:logoReveal 1.15s .25s cubic-bezier(.3,.7,.2,1) both}
 .logo-wrap picture{display:block}
 @media (prefers-color-scheme: dark){.hero{background:var(--sea-900)}body::before{background:var(--sea-900)}.logo-wrap img{border-radius:0}}
+.hero-cv{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.logo-wrap.cv picture{display:none}
+@media (prefers-color-scheme: dark){.hero-cv,.logo-wrap .logo-cv{display:none!important}.logo-wrap.cv picture{display:block}}
 @keyframes logoReveal{0%{-webkit-mask-position:100% 0;mask-position:100% 0;transform:scaleX(1.08) scale(1.04);filter:blur(1.5px)}70%{-webkit-mask-position:0 0;mask-position:0 0;filter:blur(0)}100%{-webkit-mask-position:0 0;mask-position:0 0;transform:none;filter:blur(0)}}
 
 /* ---------- 2. 상단 메뉴 ---------- */
@@ -315,7 +318,7 @@ details.caution .body b{color:var(--warn)}
 @media (prefers-reduced-motion:reduce){
   .form-card::before,.form-card::after,.orb::before,.ebadge::before,.neon,.track,.foot::after,.step.on .node::after,.step.on .sbox{animation:none}
   .rise{opacity:1;transform:none;transition:none}
-  .logo-wrap img{animation:none;-webkit-mask-image:none;mask-image:none}
+  .logo-wrap img,.logo-wrap .logo-cv{animation:none;-webkit-mask-image:none;mask-image:none}
   .logo-wrap .pill-glow{animation:none;opacity:.8}
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
@@ -771,8 +774,9 @@ document.getElementById('applyForm').addEventListener('submit',function(e){e.pre
 });
 </script>
 
-<script>(function(){if(location.search.indexOf('darktest')<0)return;var d=document.createElement('div');var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;d.textContent='다크모드 신호: '+(m?'받음 ✔':'못 받음 ✘');d.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:999;padding:14px;border-radius:12px;font:900 18px sans-serif;text-align:center;background:'+(m?'#39D2FF':'#FF5A5A')+';color:#04122E';document.body.appendChild(d);})();</script>
-<script>(function(){if(location.search.indexOf('logotest')<0)return;var i=document.querySelector('.logo-wrap img');if(i)i.src='media/logo_oA.png';})();</script>
-<script>(function(){if(location.search.indexOf('whitetest')<0)return;var s=document.createElement('style');s.textContent='.hero{background:#fff url(media/hero_bg.png) repeat!important}';document.head.appendChild(s);})();</script>
+<script>/* 삼성 인터넷 강제 다크모드는 색과 사진은 칠하지만 캔버스는 그대로 둔다: 라이트(신호 없음)일 때 헤더 흰 배경과 로고를 캔버스로 그림 */
+(function(){try{var h=document.querySelector('.hero'),w=document.querySelector('.logo-wrap');if(!h||!w)return;
+var bg=document.createElement('canvas');bg.className='hero-cv';bg.width=8;bg.height=8;bg.setAttribute('aria-hidden','true');var x=bg.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,8,8);h.insertBefore(bg,h.firstChild);
+var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.className='logo-cv';c.width=im.naturalWidth;c.height=im.naturalHeight;c.setAttribute('aria-hidden','true');c.getContext('2d').drawImage(im,0,0);w.insertBefore(c,w.firstChild);w.classList.add('cv');};im.src='media/logo.png';}catch(e){}})();</script>
 </body>
 </html>
